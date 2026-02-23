@@ -1,0 +1,67 @@
+import pygame 
+from sys import exit
+
+pygame.init()
+pygame.display.set_caption('terra')
+screen = pygame.display.set_mode((1920,1080))
+clock = pygame.time.Clock()
+
+#karaktär
+character = pygame.image.load("bilder/Walk (10).png").convert_alpha()
+rezised_character = pygame.transform.scale(character,(250,250))
+character_rect = rezised_character.get_rect(midbottom=(200,910))
+gravity = 0
+#enemy
+class Enemy:
+    def __init__(self):
+        self.enemy_surface = pygame.image.load("bilder/Walk (1).png").convert_alpha()
+        self.enemy_surface = pygame.transform.scale(self.enemy_surface,(150,150))
+        self.enemy_surface = pygame.transform.flip(self.enemy_surface, flip_x=True, flip_y=False)
+    
+enemy_speedx = 1900  
+enemy = Enemy().enemy_surface
+enemy_rect = enemy.get_rect(midbottom=(1900,900))
+
+test_surface = pygame.image.load("bilder/9Rs1K6.webp").convert_alpha()
+# font för poäng
+test_font = pygame.font.Font(None ,50)
+score = test_font.render("score", False, "white")
+score_rect = score.get_rect(center=(960,100))
+
+#ground
+ground = pygame.image.load("bilder/ground.png").convert_alpha()
+ground_rezised = pygame.transform.scale(ground,(1920,200))
+
+
+while True:
+    #hantera events
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            exit()
+        #karaktär
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE: print("hoppar")
+    
+    
+
+    screen.blit(test_surface,(0,0)) #lägger en surface på en annan surface. tar in surface, pos
+    screen.blit(score,score_rect)
+    screen.blit(ground_rezised,(0,900))
+        
+
+    enemy_rect.x -= 30
+    if enemy_rect.x < -100:
+        enemy_rect.x = 1900
+        
+    screen.blit(enemy,enemy_rect)
+
+        
+        
+    gravity += 1
+    
+    screen.blit(rezised_character,character_rect)
+    
+    
+    pygame.display.update()
+    clock.tick(60)
